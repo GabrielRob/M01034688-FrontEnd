@@ -58,24 +58,20 @@
       name:"",
       phone:"",
       orderMessage:"",
-      lessons: [
-        {id: 1, subject: "Math", location: "London", price: 100, space: 5, icon: "fa-calculator"},
-        {id: 2, subject: "Science", location: "New York", price: 120, space: 5, icon: "fa-flask"},
-        {id: 3, subject: "English", location: "Paris", price: 90, space: 5, icon: "fa-book"},
-        {id: 4, subject: "History", location: "Berlin", price: 110, space: 5, icon: "fa-landmark"},
-        {id: 5, subject: "Art", location: "Rome", price: 95, space: 5, icon: "fa-paint-brush"},
-        {id: 6, subject: "Music", location: "Vienna", price: 105, space: 5, icon: "fa-music"},
-        {id: 7, subject: "Physical Education", location: "Sydney", price: 85, space: 5, icon: "fa-basketball"},
-        {id: 8, subject: "Computer Science", location: "Tokyo", price: 130, space: 5, icon: "fa-laptop-code"},
-        {id: 9, subject: "Drama", location: "Los Angeles", price: 115, space: 5, icon: "fa-theater-masks"},
-        {id: 10, subject: "Economics", location: "London", price: 120, space: 5, icon: "fa-chart-line"},
-        {id: 11, subject: "Philosophy", location: "Athens", price: 100, space: 5, icon: "fa-brain"}
-      ],
+      lessons: [],
       sortBy: "subject",
       sortOrder: "asc",
       cart:[]
     }
     },
+      created() {
+        fetch("https://m01034688-backend.onrender.com/lessons")
+          .then(response => response.jsson())
+          .then(data => {
+              this.lessons = data
+          })
+          .catch(err => console.error(err))
+      },
       computed:{
         sortedLessons() {
           return [...this.lessons].sort((a,b) => {
