@@ -99,7 +99,7 @@
           fetch ("https://m01034688-backend.onrender.com/search?q=" + encodeURIComponent(newText))
               .then(response => response.json())
               .then(data => {
-                this.lesson = data
+                this.lessons = data
               })
               .catch(err => console.error(err))
         }
