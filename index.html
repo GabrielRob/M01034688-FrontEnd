@@ -66,7 +66,7 @@
     },
       created() {
         fetch("https://m01034688-backend.onrender.com/lessons")
-          .then(response => response.jsson())
+          .then(response => response.json())
           .then(data => {
               this.lessons = data
           })
@@ -106,10 +106,37 @@
           if (this.cart.length === 0) this.showCart = false
         },
         checkout() {
-          this.orderMessage = "Thank you " + this.name + ", your order has been submitted"
-          this.cart = []
-          this.name=""
-          this.phone=""
+          const lessonIDs = [...new Set(this.cart)]
+
+          const order = {
+            name: this.name,
+            phone: this.phone,
+            lessonIDs: lessonIDs,
+            spaces: this.cart.length
+          }
+
+          fetch( "https://m01034688-backend.onrender.com/orders", {
+            method: "POST",
+            headers: {"Content-Type": "application/json" },
+            body: JSON.stringify(order)
+
+          })
+            .then(response => response.json())
+            .then(() =>{
+                lessonIDs.forEach(id => {
+                  const lesson = this.getLessons(id)
+                  fetch("https://m01034688-backend.onrender.com/lessons/" + id, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ space: lesson.space})
+                  })
+                })
+                this.orderMessage = "Thank You " + this.name + ", your order has been submitted!"
+                this.cart = []
+                this.name = ""
+                this.phone = ""
+            })
+            .catch(err => console.error(err))
         }
       }
 })
