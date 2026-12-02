@@ -24,10 +24,10 @@
           <label><input type="radio" value="asc" v-model="sortOrder"> Ascending</label>
           <label><input type="radio" value="desc" v-model="sortOrder"> Descending</label>
           <div v-for="lesson in sortedLessons" :key="lesson.id">
-            <span :class="'fa ' + lesson.icon"></span>
-            <h2>{{ lesson.subject }}</h2>
+            <span :class="'fa-solid ' + lesson.icon"></span>
+            <h2>Subject: {{ lesson.subject }}</h2>
             <p>Location: {{ lesson.location }}</p>
-            <p>Price: ${{ lesson.price }}</p>
+            <p>Price: £{{ lesson.price }}</p>
             <p>Space: {{ lesson.space }}</p>
             <button v-on:click="addToCart(lesson)" :disabled="lesson.space === 0">
               Buy
