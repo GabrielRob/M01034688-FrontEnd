@@ -13,6 +13,7 @@
           <span class="fa-solid fa-cart-shopping"></span> Cart ({{ cart.length }})
         </button>
         <div v-if="!showCart">
+          <label>Search: <input type="text" v-model="searchText" placeholder="Search lessons..."></label>
           <label>Sort by:
             <select v-model="sortBy">
               <option value="subject">subject</option>
@@ -55,6 +56,7 @@
       return {
       sitename: "Tutoring lessons",
       showCart: false,
+      searchText: "" ,
       name:"",
       phone:"",
       orderMessage:"",
@@ -89,6 +91,17 @@
           const nameOK = /^[A-Za-z ]+$/.test(this.name)
           const phneOK = /^[0-9]+$/.test(this.phone)
           return nameOK && phneOK
+        }
+      },
+
+      watch:{
+        searchText(newText) {
+          fetch ("https://m01034688-backend.onrender.com/search?q=" + encodeURIComponent(newText))
+              .then(response => response.json())
+              .then(data => {
+                this.lesson = data
+              })
+              .catch(err => console.error(err))
         }
       },
       methods: {
